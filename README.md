@@ -70,18 +70,19 @@ git push -u origin main
 
 ## 后续更新
 
-本仓库已配置 `.github/workflows/pages.yml`：**每次向 `main` 分支推送（或网页上传修改）后，GitHub Actions 会自动重新发布到 Pages**，无需手动操作。
-
+- 当前 GitHub Pages 的发布源为 `gh-pages` 分支（纯静态文件）：修改文件后更新到 `gh-pages` 分支即可重新发布。
+- 仓库另有 `main` 分支保存完整项目（含 `.github/workflows/pages.yml` 与说明文件）；若 GitHub Actions 恢复正常，也可推送到 `main` 由工作流自动发布。
 - 改题库：编辑 `questions.js`（每道题一个对象，注意英文引号与逗号），保存后刷新即可。
-- 网页更新：在 GitHub 仓库页面进入对应文件 → 右上角铅笔图标编辑 → 提交即可自动部署。
-- 命令行更新：先克隆仓库再修改提交（若本文件夹没有 `.git`）：
+- 网页更新：在 GitHub 仓库页面切换到对应分支 → 进入文件 → 右上角铅笔图标编辑 → 提交。
+- 命令行更新：克隆仓库后修改提交：
   ```bash
   git clone https://github.com/ikun123-M/iku.git
   cd iku
-  # 修改文件后
+  # 修改文件后（Pages 用的是 gh-pages 分支）
+  git checkout gh-pages
   git add .
   git commit -m "update"
-  git push
+  git push origin gh-pages
   ```
 - 新增图片：放到 `img/mech/`，题目里用相对路径 `img/mech/xxx.png` 引用。
 
