@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浙江大学考研数学（一）模拟卷（150分）</title>
+<style>
+:root{--ink:#172033;--muted:#566176;--zju:#003f88;--zju2:#eef4fc;--line:#c8d1df;--paper:#fff;--bg:#edf1f7;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;line-height:1.8;font-size:15.5px;}
+.toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 16px;background:#0f2547;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);font-family:"Microsoft YaHei",sans-serif;}
+.toolbar span.brand{font-weight:700;margin-right:12px;font-size:15px;letter-spacing:.5px;}
+.toolbar button{border:1px solid rgba(255,255,255,.35);background:#1e3a68;color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:14px;transition:.15s;}
+.toolbar button:hover,.toolbar button.active{background:#2f6de0;border-color:#7ea8ff;}
+.sheet{max-width:900px;margin:24px auto;background:var(--paper);padding:42px 50px;box-shadow:0 4px 22px rgba(20,40,80,.08);border-radius:4px;}
+.paper-banner{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--zju);padding-bottom:12px;margin-bottom:16px;font-family:"Microsoft YaHei",sans-serif;color:var(--zju);}
+.paper-banner .code{font-size:18px;font-weight:800;letter-spacing:1px;}
+.paper-banner .tag{font-size:13px;color:var(--muted);}
+h1.paper-title{text-align:center;font-size:25px;margin:10px 0 6px;color:var(--zju);letter-spacing:1.5px;}
+.subtitle{text-align:center;font-size:14.5px;color:var(--muted);margin:0 0 18px;}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--zju);margin:12px 0;text-align:center;font-family:"Microsoft YaHei",sans-serif;font-weight:600;font-size:14px;}
+.meta-grid div{padding:7px 6px;border-right:1px solid var(--zju);}
+.meta-grid div:last-child{border-right:none;}
+.notice{background:var(--zju2);border-left:4px solid var(--zju);padding:10px 14px;font-size:13.5px;margin:12px 0 16px;}
+table.score-box{width:100%;border-collapse:collapse;margin:10px 0 22px;text-align:center;font-family:"Microsoft YaHei",sans-serif;font-size:13px;}
+table.score-box th,table.score-box td{border:1px solid #7f8ea6;padding:5px 4px;}
+table.score-box th{background:#f2f6fc;}
+h2.sec{font-size:18px;color:var(--zju);margin:26px 0 10px;padding-bottom:5px;border-bottom:1.5px solid var(--zju);font-family:"Microsoft YaHei","SimHei",sans-serif;display:flex;justify-content:space-between;align-items:baseline;}
+h2.sec small{font-size:12.5px;color:var(--muted);font-weight:400;}
+.q{margin:14px 0 18px;break-inside:avoid;}
+.q-head{font-weight:700;}
+.q-no{display:inline-block;min-width:2.3em;color:var(--zju);}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 22px;margin:6px 0 2px 2.3em;font-size:14.8px;}
+.opts.one{grid-template-columns:1fr;}
+.sub{margin:7px 0 5px 1.8em;}
+.blank{display:inline-block;min-width:5.5em;border-bottom:1px solid var(--ink);}
+.m{font-family:"Cambria Math","Times New Roman",serif;}
+.answer-block{border-left:3px solid #2563eb;padding:4px 0 4px 14px;margin:10px 0 16px;}
+.answer-block h3{margin:4px 0 6px;font-size:16px;color:#1d4ed8;font-family:"Microsoft YaHei",sans-serif;}
+.ans-key{display:inline-block;background:#ecfdf3;color:#15803d;border:1px solid #86efac;padding:0 8px;border-radius:4px;font-weight:700;margin-right:8px;font-family:"Microsoft YaHei",sans-serif;font-size:14px;}
+.rubric{font-size:13px;color:#7c2d12;background:#fff7ed;border:1px dashed #fdba74;padding:6px 10px;margin-top:8px;border-radius:4px;}
+table.ref{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.2px;font-family:"Microsoft YaHei",sans-serif;}
+table.ref th,table.ref td{border:1px solid #b8c4d6;padding:6px 8px;vertical-align:top;}
+table.ref th{background:var(--zju2);color:var(--zju);}
+.footer-note{margin-top:30px;padding-top:10px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12.5px;font-family:"Microsoft YaHei",sans-serif;}
+.answer-sheet p{margin:5px 0;}
+.step{margin-left:1.5em;}
+body.mode-paper #answerSheet{display:none;}
+body.mode-answer #questionPaper{display:none;}
+@media print{
+  @page{size:A4;margin:14mm 15mm 16mm 15mm;}
+  html,body{background:#fff;font-size:12.4px;line-height:1.62;}
+  .no-print{display:none!important;}
+  .sheet{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;}
+  h1.paper-title{font-size:21px;}
+  h2.sec{font-size:15.5px;margin:14px 0 6px;break-after:avoid;}
+  .q{margin:8px 0 10px;}
+  .opts{font-size:12.4px;gap:1px 16px;}
+  .answer-block{margin:6px 0 10px;}
+  .answer-block h3{font-size:14px;break-after:avoid;}
+  .answer-sheet{font-size:11.8px;line-height:1.5;}
+}
+</style>
+</head>
+<body class="mode-paper">
+<div class="toolbar no-print">
+  <span class="brand">浙江大学考研数学（一）· 模拟卷</span>
+  <button id="btnPaper" class="active" onclick="setMode('paper')">试题卷</button>
+  <button id="btnAnswer" onclick="setMode('answer')">答案与解析</button>
+</div>
+
+<div id="questionPaper" class="sheet">
+  <div class="paper-banner">
+    <span class="code">全国硕士研究生招生考试 · 数学（一）模拟</span>
+    <span class="tag">原创仿真卷（非官方真题）</span>
+  </div>
+  <h1 class="paper-title">浙江大学考研数学（一）模拟卷</h1>
+  <p class="subtitle">高等数学 · 线性代数 · 概率论与数理统计 · 满分 150 分 · 考试时间 180 分钟</p>
+
+  <div class="meta-grid">
+    <div>考试方式：闭卷笔试</div>
+    <div>满分：150 分</div>
+    <div>考试时间：180 分钟</div>
+  </div>
+
+  <div class="notice">
+    <strong>考生须知：</strong>本卷按全国统考数学（一）题型结构与难度命制。一、选择题 10 题 × 5 分 = 50 分（每题只有一个正确答案）；二、填空题 6 题 × 5 分 = 30 分；三、解答题 6 题，共 70 分（第 17 题 10 分，第 18～22 题各 12 分）。解答题须写出必要的推理、计算过程与结论；结果保留合理形式（根式、分数、e、π、ln 等均可）。
+  </div>
+
+  <table class="score-box">
+    <tr><th>题号</th><th>一</th><th>二</th><th>三</th><th>合计</th></tr>
+    <tr><td>题型</td><td>单项选择题</td><td>填空题</td><td>解答题</td><td>—</td></tr>
+    <tr><td>分值</td><td>50</td><td>30</td><td>70</td><td>150</td></tr>
+  </table>
+
+  <h2 class="sec"><span>一、单项选择题</span><small>第 1～10 题，每题 5 分，共 50 分</small></h2>
+
+  <div class="q">
+    <div class="q-head"><span class="q-no">1.</span>当 x → 0 时，α(x) = ∫<sub>0</sub><sup>x</sup> sin(t²) dt 与 β(x) = x³ 是（　　）。</div>
+    <div class="opts"><div>A. 等价无穷小</div><div>B. 高阶无穷小</div><div>C. 同阶但非等价无穷小</div><div>D. 低阶无穷小</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">2.</span>设 f(x) = x² sin(1/x)（x ≠ 0），f(0) = 0，则 f 在 x = 0 处（　　）。</div>
+    <div class="opts one"><div>A. 可导，但导函数 f′(x) 在 x = 0 处不连续</div><div>B. 不连续</div><div>C. 连续但不可导</div><div>D. 可导且导函数 f′(x) 在 x = 0 处连续</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">3.</span>设 f(x) 在 (−∞, +∞) 上连续，F(x) = ∫<sub>0</sub><sup>x</sup> (x − t) f(t) dt，则 F″(x) =（　　）。</div>
+    <div class="opts"><div>A. f′(x)</div><div>B. f(x)</div><div>C. f(x) − f(0)</div><div>D. x f(x)</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">4.</span>交换二次积分的积分次序：∫<sub>0</sub><sup>1</sup> dx ∫<sub>x</sub><sup>1</sup> f(x, y) dy =（　　）。</div>
+    <div class="opts one"><div>A. ∫<sub>0</sub><sup>1</sup> dy ∫<sub>y</sub><sup>1</sup> f(x, y) dx</div><div>B. ∫<sub>0</sub><sup>1</sup> dy ∫<sub>0</sub><sup>x</sup> f(x, y) dx</div><div>C. ∫<sub>0</sub><sup>1</sup> dy ∫<sub>x</sub><sup>1</sup> f(x, y) dx</div><div>D. ∫<sub>0</sub><sup>1</sup> dy ∫<sub>0</sub><sup>y</sup> f(x, y) dx</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">5.</span>设 A 为 4 × 5 矩阵，且 r(A) = 3，则齐次线性方程组 Ax = 0 的解空间维数为（　　）。</div>
+    <div class="opts"><div>A. 1</div><div>B. 3</div><div>C. 2</div><div>D. 4</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">6.</span>设 A 为 3 阶矩阵，满足 A² = A 且 r(A) = 1，E 为 3 阶单位矩阵，则行列式 |A + E| =（　　）。</div>
+    <div class="opts"><div>A. 0</div><div>B. 1</div><div>C. 3</div><div>D. 2</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">7.</span>设随机变量 X 服从参数为 λ（λ &gt; 0）的泊松分布，则 E[(X − 1)(X − 2)] =（　　）。</div>
+    <div class="opts"><div>A. λ² − 2λ + 2</div><div>B. λ² − λ + 2</div><div>C. λ² − 3λ + 2</div><div>D. λ² + λ + 2</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">8.</span>设 (X, Y) 服从二维正态分布，E(X) = E(Y) = 0，D(X) = D(Y) = 1，相关系数为 ρ。令 U = X + Y，V = X − Y，则 U 与 V（　　）。</div>
+    <div class="opts one"><div>A. 仅当 ρ = 0 时相互独立</div><div>B. 仅当 ρ ≠ 0 时相互独立</div><div>C. 对任意 ρ ∈ (−1, 1) 都相互独立</div><div>D. 一定不相互独立</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">9.</span>设常数项级数 Σ<sub>n=1</sub><sup>∞</sup> a<sub>n</sub> 收敛，则下列级数中一定收敛的是（　　）。</div>
+    <div class="opts"><div>A. Σ<sub>n=1</sub><sup>∞</sup> (a<sub>n</sub> + a<sub>n+1</sub>)</div><div>B. Σ<sub>n=1</sub><sup>∞</sup> a<sub>n</sub>²</div><div>C. Σ<sub>n=1</sub><sup>∞</sup> |a<sub>n</sub>|</div><div>D. Σ<sub>n=1</sub><sup>∞</sup> (−1)<sup>n</sup> a<sub>n</sub></div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">10.</span>设 L 为上半圆周 x² + y² = 1（y ≥ 0），方向从点 (1, 0) 沿上半圆到点 (−1, 0)，则曲线积分 ∫<sub>L</sub> (y dx − x dy) =（　　）。</div>
+    <div class="opts"><div>A. π</div><div>B. 0</div><div>C. π/2</div><div>D. −π</div></div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><small>第 11～16 题，每题 5 分，共 30 分</small></h2>
+
+  <div class="q">
+    <div class="q-head"><span class="q-no">11.</span>极限 lim<sub>x→0</sub> (cos x − e<sup>−x²/2</sup>) / x⁴ = <span class="blank">&nbsp;</span>。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">12.</span>定积分 ∫<sub>0</sub><sup>1</sup> x e<sup>x</sup> dx = <span class="blank">&nbsp;</span>。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">13.</span>微分方程 y′ + y = e<sup>−x</sup> 满足初值条件 y(0) = 1 的特解在 x = 1 处的值 y(1) = <span class="blank">&nbsp;</span>。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">14.</span>设 A 为 3 阶矩阵，|A| = 2，A* 为 A 的伴随矩阵，则行列式 |2A<sup>−1</sup> − A*| = <span class="blank">&nbsp;</span>。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">15.</span>设随机变量 X ~ E(1)，Y ~ E(2) 且 X 与 Y 相互独立（E(λ) 表示参数为 λ 的指数分布），则概率 P(X &lt; Y) = <span class="blank">&nbsp;</span>。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">16.</span>幂级数 Σ<sub>n=1</sub><sup>∞</sup> x<sup>n</sup> / n 的收敛域为 <span class="blank">&nbsp;</span>。</div>
+  </div>
+
+  <h2 class="sec"><span>三、解答题</span><small>第 17～22 题，共 70 分；须写出完整推理与计算过程</small></h2>
+
+  <div class="q">
+    <div class="q-head"><span class="q-no">17.</span>（本题满分 10 分）求极限</div>
+    <div class="sub" style="text-align:center;">lim<sub>x→0</sub> [ (1 + x)<sup>1/x</sup> − e ] / x 。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">18.</span>（本题满分 12 分）计算二重积分</div>
+    <div class="sub" style="text-align:center;">∬<sub>D</sub> (x² + y) dσ，</div>
+    <div class="sub">其中积分区域 D 由抛物线 y = x² 与直线 y = 1 所围成。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">19.</span>（本题满分 12 分）求微分方程</div>
+    <div class="sub" style="text-align:center;">y″ − 3y′ + 2y = 2e<sup>x</sup></div>
+    <div class="sub">满足初值条件 y(0) = 0，y′(0) = 0 的特解。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">20.</span>（本题满分 12 分）设函数 f(x) 在 [0, 1] 上连续，在 (0, 1) 内二阶可导，且 f(0) = 0，f(1) = 1。</div>
+    <div class="sub">（1）证明：存在 ξ ∈ (0, 1)，使得 f′(ξ) = 2ξ；</div>
+    <div class="sub">（2）若对任意 x ∈ (0, 1) 都有 f″(x) &lt; 2，证明：满足 f′(ξ) = 2ξ 的 ξ ∈ (0, 1) 是唯一的。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">21.</span>（本题满分 12 分）设矩阵</div>
+    <div class="sub" style="text-align:center;">A = <span class="m">⎡ 2 1 0 ; 1 2 0 ; 0 0 1 ⎤</span>（即 a<sub>11</sub>=2, a<sub>12</sub>=a<sub>21</sub>=1, a<sub>33</sub>=1，其余为 0）。</div>
+    <div class="sub">求正交矩阵 Q 和对角矩阵 Λ，使得 Q<sup>T</sup>AQ = Λ，并写出 Q 与 Λ。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">22.</span>（本题满分 12 分）设总体 X 的概率密度为</div>
+    <div class="sub" style="text-align:center;">f(x; θ) = { θ x<sup>θ−1</sup>, 0 &lt; x &lt; 1；0，其他 }，其中 θ &gt; 0 为未知参数。</div>
+    <div class="sub">设 X<sub>1</sub>, X<sub>2</sub>, …, X<sub>n</sub> 是来自总体 X 的简单随机样本。</div>
+    <div class="sub">（1）求 θ 的矩估计量 θ̂<sub>1</sub>；</div>
+    <div class="sub">（2）求 θ 的最大似然估计量 θ̂<sub>2</sub>。</div>
+  </div>
+
+  <div class="footer-note">浙江大学考研数学（一）模拟卷 · 试题部分结束（满分 150 分，共 22 题）</div>
+</div>
+
+<!-- ==================== 答案与解析 ==================== -->
+<div id="answerSheet" class="sheet answer-sheet">
+  <div class="paper-banner">
+    <span class="code">浙江大学考研数学（一）</span>
+    <span class="tag">参考答案与逐题解析</span>
+  </div>
+  <h1 class="paper-title" style="font-size:23px;">参考答案与逐题解析</h1>
+  <p class="subtitle">浙江大学考研数学（一）模拟卷（满分 150 分）</p>
+
+  <h2 class="sec"><span>一、单项选择题</span><small>每题 5 分，共 50 分</small></h2>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">1. C</span>由等价无穷小 sin(t²) ~ t²，α(x) ~ ∫<sub>0</sub><sup>x</sup> t² dt = x³/3，故 α/β → 1/3（常数且不为 1），为同阶但非等价无穷小。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">2. A</span>f′(0) = lim<sub>x→0</sub> x² sin(1/x)/x = lim x sin(1/x) = 0，故在 x=0 可导；x≠0 时 f′(x) = 2x sin(1/x) − cos(1/x)，当 x→0 时 cos(1/x) 极限不存在，f′ 在 0 处不连续。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">3. B</span>F(x) = x∫<sub>0</sub><sup>x</sup> f(t)dt − ∫<sub>0</sub><sup>x</sup> t f(t)dt，F′(x) = ∫<sub>0</sub><sup>x</sup> f(t)dt + x f(x) − x f(x) = ∫<sub>0</sub><sup>x</sup> f(t)dt，再求导 F″(x) = f(x)。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">4. D</span>积分区域为 0 ≤ x ≤ 1，x ≤ y ≤ 1，即由 y=x、x=0、y=1 围成的三角形；改为先 x 后 y：0 ≤ y ≤ 1，0 ≤ x ≤ y。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">5. C</span>解空间维数 = n − r(A) = 5 − 3 = 2。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">6. D</span>A²=A ⇒ A 的特征值只能是 0 或 1，且 A 可对角化；r(A)=1 ⇒ 特征值为 1, 0, 0。故 A+E 的特征值为 2, 1, 1，|A+E| = 2。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">7. A</span>X~P(λ)：E(X)=λ，D(X)=λ，E(X²)=λ²+λ；E[(X−1)(X−2)] = E(X²−3X+2) = λ²+λ−3λ+2 = λ²−2λ+2。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">8. C</span>Cov(U,V) = Cov(X+Y, X−Y) = D(X) − D(Y) = 1 − 1 = 0；二维正态的线性变换 (U,V) 仍服从二维正态，而正态变量不相关 ⇔ 独立，故对任意 ρ ∈ (−1,1)，U 与 V 都独立。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">9. A</span>设 Σa<sub>n</sub> = S，则 Σ(a<sub>n</sub>+a<sub>n+1</sub>) = Σa<sub>n</sub> + Σa<sub>n+1</sub> = 2S − a<sub>1</sub> 收敛。反例：a<sub>n</sub> = (−1)<sup>n</sup>/√n 收敛，但 Σa<sub>n</sub>² = Σ1/n 发散，Σ|a<sub>n</sub>| 发散，Σ(−1)<sup>n</sup>a<sub>n</sub> = Σ1/√n 发散。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">10. D</span>取参数 x = cos t，y = sin t，t：0 → π。y dx − x dy = sin t(−sin t)dt − cos t·cos t dt = −dt，故积分 = ∫<sub>0</sub><sup>π</sup> (−1)dt = −π。</div></div>
+
+  <h2 class="sec"><span>二、填空题</span><small>每题 5 分，共 30 分</small></h2>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">11. −1/12</span>cos x = 1 − x²/2 + x⁴/24 + o(x⁴)，e<sup>−x²/2</sup> = 1 − x²/2 + x⁴/8 + o(x⁴)，相减得 (1/24 − 1/8)x⁴ = −x⁴/12，故极限 −1/12。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">12. 1</span>∫ x e<sup>x</sup> dx = (x−1)e<sup>x</sup> + C，代入 0→1：(0) − (−1) = 1。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">13. 2/e</span>方程乘 e<sup>x</sup>：(e<sup>x</sup>y)′ = 1 ⇒ e<sup>x</sup>y = x + C ⇒ y = (x+C)e<sup>−x</sup>；y(0)=1 ⇒ C=1，y(1) = 2/e。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">14. 0</span>A* = |A|A<sup>−1</sup> = 2A<sup>−1</sup>，故 2A<sup>−1</sup> − A* = O，行列式为 0。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">15. 1/3</span>P(X&lt;Y) = ∫<sub>0</sub><sup>+∞</sup> e<sup>−x</sup>·P(Y&gt;x) dx = ∫<sub>0</sub><sup>+∞</sup> e<sup>−x</sup>·e<sup>−2x</sup> dx = ∫<sub>0</sub><sup>+∞</sup> e<sup>−3x</sup> dx = 1/3。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">16. [−1, 1)</span>系数 a<sub>n</sub>=1/n，R = lim |a<sub>n</sub>/a<sub>n+1</sub>| = 1；x=1 时为调和级数发散，x=−1 时为交错级数 Σ(−1)<sup>n</sup>/n 收敛，故收敛域 [−1,1)。</div></div>
+
+  <h2 class="sec"><span>三、解答题</span><small>第 17～22 题，共 70 分</small></h2>
+
+  <div class="answer-block">
+    <h3>第 17 题（10 分）</h3>
+    <p>令 u = ln(1+x)/x，则 (1+x)<sup>1/x</sup> = e<sup>u</sup>。由 ln(1+x) = x − x²/2 + x³/3 + o(x³)，得</p>
+    <p class="step">u = 1 − x/2 + x²/3 + o(x²)，u − 1 = −x/2 + o(x)。</p>
+    <p>于是 (1+x)<sup>1/x</sup> = e·e<sup>u−1</sup> = e[1 + (u−1) + o(u−1)] = e(1 − x/2 + o(x))。</p>
+    <p>故原式 = lim<sub>x→0</sub> [e(1 − x/2 + o(x)) − e]/x = lim<sub>x→0</sub> [−ex/2 + o(x)]/x = <strong>−e/2</strong>。</p>
+    <div class="rubric">评分要点：化为指数形式并正确展开 ln(1+x) 得 4 分；展开 e<sup>u−1</sup> 得 4 分；极限结论 −e/2 得 2 分。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 18 题（12 分）</h3>
+    <p>区域 D：−1 ≤ x ≤ 1，x² ≤ y ≤ 1（y=x² 与 y=1 交点为 (±1,1)）。</p>
+    <p class="step">∬<sub>D</sub> (x² + y) dσ = ∫<sub>−1</sub><sup>1</sup> dx ∫<sub>x²</sub><sup>1</sup> (x² + y) dy</p>
+    <p class="step">= ∫<sub>−1</sub><sup>1</sup> [ x²(1 − x²) + (1 − x⁴)/2 ] dx</p>
+    <p class="step">= 2∫<sub>0</sub><sup>1</sup> (1/2 + x² − 3x⁴/2) dx</p>
+    <p class="step">= 2[ x/2 + x³/3 − 3x⁵/10 ]<sub>0</sub><sup>1</sup> = 2(1/2 + 1/3 − 3/10) = 2 × 8/15 = <strong>16/15</strong>。</p>
+    <div class="rubric">评分要点：正确表示区域与积分限 4 分；内层积分与化简 4 分；计算得 16/15 得 4 分。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 19 题（12 分）</h3>
+    <p>对应齐次方程 y″ − 3y′ + 2y = 0 的特征方程 r² − 3r + 2 = (r−1)(r−2) = 0，r<sub>1</sub>=1，r<sub>2</sub>=2，齐次通解 Y = C<sub>1</sub>e<sup>x</sup> + C<sub>2</sub>e<sup>2x</sup>。</p>
+    <p>自由项 2e<sup>x</sup> 中 λ=1 是特征单根，设特解 y* = Ax e<sup>x</sup>，则</p>
+    <p class="step">(y*)′ = A(x+1)e<sup>x</sup>，<br>(y*)″ = A(x+2)e<sup>x</sup>。</p>
+    <p>代入方程：A e<sup>x</sup>[(x+2) − 3(x+1) + 2x] = −A e<sup>x</sup> = 2e<sup>x</sup>，得 A = −2，故 y* = −2x e<sup>x</sup>。</p>
+    <p>通解 y = C<sub>1</sub>e<sup>x</sup> + C<sub>2</sub>e<sup>2x</sup> − 2x e<sup>x</sup>。</p>
+    <p>由 y(0)=0 得 C<sub>1</sub> + C<sub>2</sub> = 0；<br>y′ = C<sub>1</sub>e<sup>x</sup> + 2C<sub>2</sub>e<sup>2x</sup> − 2(x+1)e<sup>x</sup>，由 y′(0)=0 得 C<sub>1</sub> + 2C<sub>2</sub> − 2 = 0。</p>
+    <p>解得 C<sub>2</sub> = 2，C<sub>1</sub> = −2，特解为</p>
+    <p class="step"><strong>y = 2e<sup>2x</sup> − 2e<sup>x</sup> − 2x e<sup>x</sup></strong>。</p>
+    <div class="rubric">评分要点：特征根与齐次通解 4 分；正确设共振特解并求 A=−2 得 4 分；定常数与最终特解 4 分。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 20 题（12 分）</h3>
+    <p>（1）令 g(x) = f(x) − x²，则 g 在 [0,1] 连续、在 (0,1) 可导，且</p>
+    <p class="step">g(0) = f(0) − 0 = 0，g(1) = f(1) − 1 = 0。</p>
+    <p>由罗尔定理，存在 ξ ∈ (0,1) 使 g′(ξ) = 0，即 f′(ξ) − 2ξ = 0，故 f′(ξ) = 2ξ。　（6 分）</p>
+    <p>（2）反证。若存在两个不同点 ξ<sub>1</sub>, ξ<sub>2</sub> ∈ (0,1)（不妨设 ξ<sub>1</sub> &lt; ξ<sub>2</sub>）都满足 g′(ξ<sub>i</sub>) = 0，则对 g′(x) 在 [ξ<sub>1</sub>, ξ<sub>2</sub>] 上应用罗尔定理，存在 η ∈ (ξ<sub>1</sub>, ξ<sub>2</sub>) 使 g″(η) = 0，即 f″(η) − 2 = 0，得 f″(η) = 2，与题设 f″(x) &lt; 2 矛盾。故满足 f′(ξ) = 2ξ 的 ξ 唯一。　（6 分）</p>
+    <div class="rubric">评分要点：（1）构造辅助函数 g(x)=f(x)−x² 并验证端点条件、用罗尔定理；（2）反证 + 对 g′ 再用罗尔定理是关键，缺“g″=f″−2”扣 2 分。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 21 题（12 分）</h3>
+    <p>特征多项式：|A − λE| = (1−λ)[(2−λ)² − 1] = (1−λ)(λ² − 4λ + 3) = (1−λ)(λ−1)(λ−3) = −(λ−1)²(λ−3)，</p>
+    <p class="step">特征值 λ<sub>1</sub> = 3，λ<sub>2</sub> = λ<sub>3</sub> = 1。　（4 分）</p>
+    <p>当 λ = 3：(A−3E)x = 0，即 −x<sub>1</sub>+x<sub>2</sub>=0，x<sub>3</sub>=0，得特征向量 ξ<sub>1</sub> = (1, 1, 0)<sup>T</sup>，单位化得 q<sub>1</sub> = (1/√2, 1/√2, 0)<sup>T</sup>。</p>
+    <p>当 λ = 1：(A−E)x = 0，即 x<sub>1</sub> + x<sub>2</sub> = 0，x<sub>3</sub> 任意，取 ξ<sub>2</sub> = (1, −1, 0)<sup>T</sup>，ξ<sub>3</sub> = (0, 0, 1)<sup>T</sup>，二者已正交，单位化得</p>
+    <p class="step">q<sub>2</sub> = (1/√2, −1/√2, 0)<sup>T</sup>，q<sub>3</sub> = (0, 0, 1)<sup>T</sup>。　（5 分）</p>
+    <p>令 Q = (q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>)，则 Q 为正交矩阵，且</p>
+    <p class="step"><strong>Q<sup>T</sup>AQ = Λ = diag(3, 1, 1)</strong>。　（3 分）</p>
+    <div class="rubric">评分要点：特征值正确得 4 分；三个特征向量两两正交并单位化得 5 分；写出 Q 与对角阵对应顺序一致得 3 分；λ=1 的特征向量必须取正交的两个。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 22 题（12 分）</h3>
+    <p>（1）总体一阶原点矩：E(X) = ∫<sub>0</sub><sup>1</sup> x·θx<sup>θ−1</sup> dx = θ∫<sub>0</sub><sup>1</sup> x<sup>θ</sup> dx = θ/(θ+1)。</p>
+    <p>令 E(X) = X̄，即 θ/(θ+1) = X̄，解得矩估计量</p>
+    <p class="step"><strong>θ̂<sub>1</sub> = X̄ / (1 − X̄)</strong>。　（5 分）</p>
+    <p>（2）似然函数 L(θ) = Π<sub>i=1</sub><sup>n</sup> θ x<sub>i</sub><sup>θ−1</sup> = θ<sup>n</sup>(Π x<sub>i</sub>)<sup>θ−1</sup>，0 &lt; x<sub>i</sub> &lt; 1。</p>
+    <p>取对数：ln L(θ) = n ln θ + (θ − 1) Σ<sub>i=1</sub><sup>n</sup> ln x<sub>i</sub>。</p>
+    <p>令 d ln L/dθ = n/θ + Σ ln x<sub>i</sub> = 0，得 θ = −n / Σ ln x<sub>i</sub>；</p>
+    <p>又 d²ln L/dθ² = −n/θ² &lt; 0，故该驻点为最大值点。因此最大似然估计量为</p>
+    <p class="step"><strong>θ̂<sub>2</sub> = −n / Σ<sub>i=1</sub><sup>n</sup> ln X<sub>i</sub></strong>。　（7 分）</p>
+    <div class="rubric">评分要点：矩估计 5 分（期望积分与解方程）；似然函数、对数似然、求导与最大值验证各占相应分；注意 Σln x<sub>i</sub> &lt; 0，故 θ̂<sub>2</sub> &gt; 0。</div>
+  </div>
+
+  <h2 class="sec"><span>附：客观题答案速查与考点</span><small>复盘用</small></h2>
+  <table class="ref">
+    <tr><th style="width:12%;">题号</th><th style="width:14%;">答案</th><th>核心考点 / 易错点</th></tr>
+    <tr><td>1</td><td>C</td><td>变限积分无穷小阶的比较；α ~ x³/3，不要误判为等价</td></tr>
+    <tr><td>2</td><td>A</td><td>可导性用定义；但导函数含 cos(1/x) 振荡不连续</td></tr>
+    <tr><td>3</td><td>B</td><td>变限积分求导（含参 x 需拆项）</td></tr>
+    <tr><td>4</td><td>D</td><td>交换积分次序：画区域是关键</td></tr>
+    <tr><td>5</td><td>C</td><td>解空间维数 n − r(A) = 5−3</td></tr>
+    <tr><td>6</td><td>D</td><td>幂等矩阵特征值 0/1，迹等于秩；|A+E|=2</td></tr>
+    <tr><td>7</td><td>A</td><td>泊松分布 E(X²)=λ²+λ</td></tr>
+    <tr><td>8</td><td>C</td><td>正态变量不相关 ⇔ 独立；Cov(U,V)=DX−DY=0</td></tr>
+    <tr><td>9</td><td>A</td><td>收敛级数可逐项线性组合；平方/绝对值/变号不一定收敛</td></tr>
+    <tr><td>10</td><td>D</td><td>参数化曲线积分；注意方向与符号，结果为 −π</td></tr>
+    <tr><td>11</td><td>−1/12</td><td>泰勒展开到 x⁴ 项：1/24 − 1/8 = −1/12</td></tr>
+    <tr><td>12</td><td>1</td><td>分部积分 ∫xe<sup>x</sup>dx=(x−1)e<sup>x</sup></td></tr>
+    <tr><td>13</td><td>2/e</td><td>一阶线性方程积分因子 e<sup>x</sup>，注意常数 C</td></tr>
+    <tr><td>14</td><td>0</td><td>A*=|A|A<sup>−1</sup>=2A<sup>−1</sup>，矩阵为 O</td></tr>
+    <tr><td>15</td><td>1/3</td><td>P(X&lt;Y)=∫f<sub>X</sub>(x)·P(Y&gt;x)dx</td></tr>
+    <tr><td>16</td><td>[−1, 1)</td><td>端点单独判断：x=1 发散，x=−1 条件收敛</td></tr>
+  </table>
+  <div class="notice">
+    <strong>易错点提醒：</strong>① 无穷小比较要算比值极限，等于 1 才叫等价；② 可导 ≠ 导函数连续；③ 含参变限积分先拆成 x∫f − ∫tf 再求导；④ 特征单根遇 e<sup>λx</sup> 自由项要设 x·e<sup>λx</sup> 形式特解；⑤ 正交对角化时重特征值的特征向量必须重新正交化；⑥ 幂级数收敛域要单独讨论两个端点；⑦ 最大似然估计最后要说明“二阶导小于 0，确为最大值”。
+  </div>
+  <div class="footer-note">浙江大学考研数学（一）模拟卷 · 参考答案与解析</div>
+</div>
+
+<script>
+function setMode(m){
+  document.body.className = 'mode-' + m;
+  document.getElementById('btnPaper').classList.toggle('active', m === 'paper');
+  document.getElementById('btnAnswer').classList.toggle('active', m === 'answer');
+}
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  setMode(p.get('view') === 'answer' ? 'answer' : 'paper');
+})();
+</script>
+
+<!-- ==================== 考试计时器 ==================== -->
+<style>
+.exam-timer{position:fixed;right:18px;bottom:18px;z-index:99;background:#0f2547;color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(15,37,71,.35);font-family:"Microsoft YaHei",sans-serif;display:flex;flex-direction:column;gap:5px;min-width:170px;user-select:none;line-height:1.4;}
+.exam-timer .et-time{font-size:26px;font-weight:700;letter-spacing:1px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2;}
+.exam-timer .et-label{font-size:11.5px;color:#a9c1e8;text-align:center;}
+.exam-timer .et-btns{display:flex;gap:6px;justify-content:center;}
+.exam-timer .et-btns button{background:#2f6de0;border:none;color:#fff;border-radius:6px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+.exam-timer .et-btns button:hover{background:#4a82ee;}
+.exam-timer .et-btns button.et-ghost{background:transparent;border:1px solid rgba(255,255,255,.4);}
+.exam-timer .et-btns button.et-ghost:hover{background:rgba(255,255,255,.12);}
+.exam-timer.warn .et-time{color:#fbbf24;}
+.exam-timer.over .et-time{color:#f87171;}
+.exam-timer .et-label.over{color:#fca5a5;}
+@media (max-width:640px){.exam-timer{right:10px;bottom:10px;padding:8px 10px;min-width:146px;}.exam-timer .et-time{font-size:21px;}}
+@media print{.exam-timer{display:none !important;}}
+</style>
+<div class="exam-timer" id="examTimer" role="timer" aria-label="考试倒计时">
+  <div class="et-time" id="etTime">03:00:00</div>
+  <div class="et-label" id="etLabel">考试倒计时（180 分钟）</div>
+  <div class="et-btns">
+    <button type="button" id="etStart">开始计时</button>
+    <button type="button" id="etReset" class="et-ghost">重置</button>
+  </div>
+</div>
+<script>
+(function(){
+  var TOTAL = 180 * 60;
+  var remain = TOTAL;
+  var running = false;
+  var timerId = null;
+  var timeEl = document.getElementById('etTime');
+  var labelEl = document.getElementById('etLabel');
+  var boxEl = document.getElementById('examTimer');
+  var startBtn = document.getElementById('etStart');
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function fmt(s){
+    s = Math.max(0, Math.floor(s));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(sec);
+  }
+  function paint(){
+    timeEl.textContent = fmt(remain);
+    boxEl.classList.toggle('warn', remain > 0 && remain <= 600);
+    boxEl.classList.toggle('over', remain <= 0);
+    labelEl.textContent = remain <= 0 ? '考试时间到' : '考试倒计时（180 分钟）';
+    labelEl.classList.toggle('over', remain <= 0);
+    startBtn.textContent = running ? '暂停' : (remain <= 0 ? '已结束' : (remain < TOTAL ? '继续计时' : '开始计时'));
+    startBtn.disabled = remain <= 0;
+  }
+  function tick(){
+    if (!running) return;
+    remain--;
+    if (remain <= 0) { remain = 0; running = false; clearInterval(timerId); timerId = null; }
+    paint();
+  }
+  startBtn.addEventListener('click', function(){
+    if (remain <= 0) return;
+    running = !running;
+    if (running) {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(tick, 1000);
+    } else if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    paint();
+  });
+  document.getElementById('etReset').addEventListener('click', function(){
+    running = false;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    remain = TOTAL;
+    paint();
+  });
+  paint();
+})();
+</script>
+
+</body>
+</html>
