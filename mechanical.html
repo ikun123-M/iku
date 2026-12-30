@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《锂电电芯检测分选线》机械设计基础 · 浙大考研难度模拟卷（150分）</title>
+<style>
+:root{--ink:#172033;--muted:#566176;--zju:#003f88;--zju2:#eef4fc;--line:#c8d1df;--red:#b42318;--paper:#fff;--bg:#edf1f7;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;line-height:1.78;font-size:15.5px;}
+.toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 16px;background:#0f2547;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);font-family:"Microsoft YaHei",sans-serif;}
+.toolbar span.brand{font-weight:700;margin-right:12px;font-size:15px;letter-spacing:.5px;}
+.toolbar button{border:1px solid rgba(255,255,255,.35);background:#1e3a68;color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:14px;transition:.15s;}
+.toolbar button:hover,.toolbar button.active{background:#2f6de0;border-color:#7ea8ff;}
+.sheet{max-width:900px;margin:24px auto;background:var(--paper);padding:42px 50px;box-shadow:0 4px 22px rgba(20,40,80,.08);border-radius:4px;}
+.paper-banner{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--zju);padding-bottom:12px;margin-bottom:16px;font-family:"Microsoft YaHei",sans-serif;color:var(--zju);}
+.paper-banner .code{font-size:18px;font-weight:800;letter-spacing:1px;}
+.paper-banner .tag{font-size:13px;color:var(--muted);}
+h1.paper-title{text-align:center;font-size:25px;margin:10px 0 6px;color:var(--zju);letter-spacing:1.5px;}
+.subtitle{text-align:center;font-size:14.5px;color:var(--muted);margin:0 0 18px;}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--zju);margin:12px 0;text-align:center;font-family:"Microsoft YaHei",sans-serif;font-weight:600;font-size:14px;}
+.meta-grid div{padding:7px 6px;border-right:1px solid var(--zju);}
+.meta-grid div:last-child{border-right:none;}
+.notice{background:var(--zju2);border-left:4px solid var(--zju);padding:10px 14px;font-size:13.5px;margin:12px 0 16px;}
+table.score-box{width:100%;border-collapse:collapse;margin:10px 0 22px;text-align:center;font-family:"Microsoft YaHei",sans-serif;font-size:13px;}
+table.score-box th,table.score-box td{border:1px solid #7f8ea6;padding:5px 4px;}
+table.score-box th{background:#f2f6fc;}
+h2.sec{font-size:18px;color:var(--zju);margin:26px 0 10px;padding-bottom:5px;border-bottom:1.5px solid var(--zju);font-family:"Microsoft YaHei","SimHei",sans-serif;display:flex;justify-content:space-between;align-items:baseline;}
+h2.sec small{font-size:12.5px;color:var(--muted);font-weight:400;}
+.q{margin:14px 0 18px;break-inside:avoid;}
+.q.stay-ok{break-inside:auto;}
+.q-head{font-weight:700;}
+.q-no{display:inline-block;min-width:2.2em;color:var(--zju);}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 22px;margin:6px 0 2px 2.2em;font-size:14.8px;}
+.opts.one{grid-template-columns:1fr;}
+.sub{margin:8px 0 6px 1.8em;}
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;background:#f7f9fc;padding:3px 8px;border-radius:4px;display:inline-block;margin:2px 0;}
+.fig{margin:10px auto 4px;text-align:center;}
+.fig-cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:2px;font-family:"Microsoft YaHei",sans-serif;}
+.answer-block{border-left:3px solid #2563eb;padding:4px 0 4px 14px;margin:10px 0 16px;}
+.answer-block h3{margin:4px 0 6px;font-size:16px;color:#1d4ed8;font-family:"Microsoft YaHei",sans-serif;}
+.ans-key{display:inline-block;background:#ecfdf3;color:#15803d;border:1px solid #86efac;padding:0 8px;border-radius:4px;font-weight:700;margin-right:8px;font-family:"Microsoft YaHei",sans-serif;font-size:14px;}
+.rubric{font-size:13px;color:#7c2d12;background:#fff7ed;border:1px dashed #fdba74;padding:6px 10px;margin-top:8px;border-radius:4px;}
+table.ref{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.2px;font-family:"Microsoft YaHei",sans-serif;}
+table.ref th,table.ref td{border:1px solid #b8c4d6;padding:6px 8px;vertical-align:top;}
+table.ref th{background:var(--zju2);color:var(--zju);}
+.footer-note{margin-top:30px;padding-top:10px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12.5px;font-family:"Microsoft YaHei",sans-serif;}
+.answer-sheet p{margin:5px 0;}
+.step{margin-left:1.5em;}
+body.mode-paper #answerSheet{display:none;}
+body.mode-answer #questionPaper{display:none;}
+@media print{
+  @page{size:A4;margin:14mm 15mm 16mm 15mm;}
+  html,body{background:#fff;font-size:12.5px;line-height:1.62;}
+  .no-print{display:none!important;}
+  .sheet{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;}
+  h1.paper-title{font-size:21px;}
+  h2.sec{font-size:15.5px;margin:14px 0 6px;break-after:avoid;}
+  .q{margin:8px 0 10px;}
+  .opts{font-size:12.4px;gap:1px 16px;}
+  .answer-block{margin:6px 0 10px;}
+  .answer-block h3{font-size:14px;break-after:avoid;}
+  .answer-sheet{font-size:11.8px;line-height:1.5;}
+  .answer-sheet .answer-block{margin:4px 0 7px;}
+}
+</style>
+</head>
+<body class="mode-paper">
+<div class="toolbar no-print">
+  <span class="brand">锂电电芯检测分选线 · 机械设计基础（浙大考研难度）</span>
+  <button id="btnPaper" class="active" onclick="setMode('paper')">试题卷</button>
+  <button id="btnAnswer" onclick="setMode('answer')">答案与解析</button>
+</div>
+
+<div id="questionPaper" class="sheet">
+  <div class="paper-banner">
+    <span class="code">机械设计基础 · 专业课综合模拟</span>
+    <span class="tag">原创仿真卷（非官方真题）</span>
+  </div>
+  <h1 class="paper-title">《锂电电芯检测分选线》浙大考研难度模拟卷</h1>
+  <p class="subtitle">机械设计基础 × 机构分析 × 气压传动 × 产线计算 × 质量控制 · 满分 150 分 · 考试时间 180 分钟</p>
+
+  <div class="meta-grid">
+    <div>考试方式：闭卷笔试</div>
+    <div>满分：150 分</div>
+    <div>考试时间：180 分钟</div>
+  </div>
+
+  <div class="notice">
+    <strong>命题说明：</strong>本卷按“浙大机械类专业考研专业课”的强度重构，全部素材取自锂电电芯检测分选线真实工况，覆盖机械设计基础、平面机构、气压传动、带传动、连接与弹簧、凸轮、滚动轴承、公差配合、质量统计与产线计算。全卷共 <strong>24 题</strong>：一、单项选择题 10 题 × 2 分 = 20 分；二、判断题 5 题 × 2 分 = 10 分；三、分析简答题 4 题 × 10 分 = 40 分；四、计算题 5 题 × 16 分 = 80 分。除特别声明外，均按常规工程取值并保留合理有效数字。
+  </div>
+
+  <table class="score-box">
+    <tr><th>题号</th><th>一</th><th>二</th><th>三</th><th>四</th><th>合计</th></tr>
+    <tr><td>题型</td><td>单项选择</td><td>判断</td><td>分析简答</td><td>计算</td><td>—</td></tr>
+    <tr><td>分值</td><td>20</td><td>10</td><td>40</td><td>80</td><td>150</td></tr>
+  </table>
+
+  <h2 class="sec"><span>一、单项选择题</span><small>第 1～10 题，每题 2 分，共 20 分</small></h2>
+
+  <div class="q">
+    <div class="q-head"><span class="q-no">1.</span>分选线探针压接机构用单杆双作用气缸竖直压紧，缸径、杆径、效率均不变，仅把供气压力由 0.5 MPa 调到 0.6 MPa，则活塞杆输出推力（　　）。</div>
+    <div class="opts"><div>A. 增大 20%</div><div>B. 增大 10%</div><div>C. 不变</div><div>D. 减小 20%</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">2.</span>四线制（开尔文接法）测电芯交流内阻，激励电流 I 由 I+、I− 探针流入，电压由 V+、V− 探针在极柱根部采样。若电压表输入阻抗极大，则其读数近似等于（　　）。</div>
+    <div class="opts one"><div>A. I·(R<sub>cell</sub> + R<sub>c</sub>)</div><div>B. I·(R<sub>cell</sub> + R<sub>lead</sub>)</div><div>C. I·R<sub>cell</sub></div><div>D. 0</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">3.</span>某分选推料机构为曲柄滑块机构，行程速比系数 K = 1.4，则该机构的极位夹角 θ 为（　　）。</div>
+    <div class="opts"><div>A. 25.71°</div><div>B. 30°</div><div>C. 36°</div><div>D. 51.43°</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">4.</span>探针压接主轴由滚动轴承支承，内圈随轴旋转，要求定位可靠且便于拆装，则内圈与轴颈的配合通常采用（　　）。</div>
+    <div class="opts one"><div>A. 基轴制间隙配合</div><div>B. 基孔制间隙配合</div><div>C. 基轴制过盈配合</div><div>D. 基孔制过渡或过盈配合</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">5.</span>检测分选线机架上受轴向变载荷的紧螺栓连接（如气缸支座螺栓），在不改变螺栓材料和预紧力的前提下，提高螺栓疲劳强度的最有效措施是（　　）。</div>
+    <div class="opts one"><div>A. 增大螺栓刚度</div><div>B. 减小螺栓刚度、增大被连接件刚度</div><div>C. 增大螺栓直径同时增大螺栓刚度</div><div>D. 增大螺纹升角</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">6.</span>关于带传动中“打滑”与“弹性滑动”，下列说法正确的是（　　）。</div>
+    <div class="opts one"><div>A. 打滑可以避免，弹性滑动不可避免</div><div>B. 二者都不可避免</div><div>C. 二者都可以避免</div><div>D. 弹性滑动只在过载时发生，可以避免</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">7.</span>分选线水平推料气缸采用排气节流调速回路（回油节流），其主要特点是（　　）。</div>
+    <div class="opts one"><div>A. 运动平稳性差，低速时易爬行</div><div>B. 仅适用于小缸径气缸</div><div>C. 速度刚度比进气节流差</div><div>D. 运动平稳性较好，且能承受一定的负值负载</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">8.</span>探针压紧弹簧为圆柱螺旋压缩弹簧，材料、簧丝直径、中径均不变，若把有效圈数由 8 圈改为 16 圈，则弹簧刚度变为原来的（　　）。</div>
+    <div class="opts"><div>A. 2 倍</div><div>B. 1/2</div><div>C. 不变</div><div>D. 1/4</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">9.</span>外观视觉工位的单像素当量为 0.025 mm/pixel，若要求可靠检出某类划痕，其宽度至少应覆盖 3 个像素，则该系统可可靠检出的最小划痕宽度约为（　　）。</div>
+    <div class="opts"><div>A. 0.025 mm</div><div>B. 0.050 mm</div><div>C. 0.075 mm</div><div>D. 0.100 mm</div></div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">10.</span>分选机定位销孔与定位销采用 φ21H7/g6 配合，该配合属于（　　）。</div>
+    <div class="opts"><div>A. 基孔制间隙配合</div><div>B. 基轴制间隙配合</div><div>C. 基孔制过渡配合</div><div>D. 基轴制过盈配合</div></div>
+  </div>
+
+  <h2 class="sec"><span>二、判断题</span><small>第 11～15 题，每题 2 分，共 10 分（正确画“√”，错误画“×”）</small></h2>
+
+  <div class="q"><div class="q-head"><span class="q-no">11.</span>曲柄滑块机构中，只要曲柄为主动件，机构就一定存在死点位置，因此不能正常运转。（　　）</div></div>
+  <div class="q"><div class="q-head"><span class="q-no">12.</span>受横向载荷的普通螺栓连接，是依靠螺栓杆的抗剪和孔壁承压来传递外载荷的。（　　）</div></div>
+  <div class="q"><div class="q-head"><span class="q-no">13.</span>在带传动中，小带轮包角越大，带与轮槽间的当量摩擦越大，带传动的承载能力越强。（　　）</div></div>
+  <div class="q"><div class="q-head"><span class="q-no">14.</span>气缸采用进气节流调速时，低速运动容易出现爬行现象，且不宜用于承受负值负载的场合。（　　）</div></div>
+  <div class="q"><div class="q-head"><span class="q-no">15.</span>对于具有急回特性的曲柄摇杆机构，行程速比系数 K 越大，对应的极位夹角 θ 越小。（　　）</div></div>
+
+  <h2 class="sec"><span>三、分析简答题</span><small>第 16～19 题，每题 10 分，共 40 分</small></h2>
+
+  <div class="q">
+    <div class="q-head"><span class="q-no">16.</span>（10 分）分选线四线制 ACIR 测试中，电芯真实交流内阻 R<sub>cell</sub> = 20.0 mΩ，每根探针接触电阻 R<sub>c</sub> = 15.0 mΩ，每根引线电阻 R<sub>l</sub> = 5.0 mΩ，激励电流 I = 100 mA（1 kHz）。</div>
+    <div class="sub">（1）求四线制时电压采样值及内阻示值；</div>
+    <div class="sub">（2）若因维修误接成两线制（电压采样点位于激励端，采样回路包含 2 根探针接触电阻和 2 根引线电阻），求此时的内阻示值及相对误差；</div>
+    <div class="sub">（3）若环境温度升高使 R<sub>cell</sub> 降为 16.0 mΩ 而 R<sub>c</sub>、R<sub>l</sub> 不变，四线制示值变为多少？由此说明测试区恒温控制的必要性。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">17.</span>（10 分）某探针升降—推料复合机构，经统计：活动构件数 n = 7（其中含 1 个滚子从动件滚子），低副数 P<sub>L</sub> = 10，高副数 P<sub>H</sub> = 1，其中存在 1 个局部自由度（滚子自转）和 1 处虚约束（两条重复导路）。</div>
+    <div class="sub">（1）按机构自由度公式 F = 3n − 2P<sub>L</sub> − P<sub>H</sub>，正确处理局部自由度与虚约束后，求该机构自由度；</div>
+    <div class="sub">（2）判断该机构是否具有确定运动；若要保持确定运动，原动件应为几个？</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">18.</span>（10 分）某探针压接机构的传动轴由一对深沟球轴承支承，轴的一端安装同步带轮，中部安装偏心轮，轴上零件均用平键连接，轴承采用两端单向固定。现给出该轴系结构的文字描述：两轴承内圈均靠轴肩定位且轴肩高于内圈厚度；带轮轮毂轴向靠轴端挡圈固定但轴头与轮毂等长；两处键槽布置在同一母线上；轴承端盖与轴之间无密封、无调整垫片；与轴承配合的轴颈处无越程槽且过渡圆角半径大于轴承倒角；带轮处无轴向定位结构。</div>
+    <div class="sub">请指出其中至少 6 处结构不合理之处，并简要说明改正措施。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">19.</span>（10 分）某分选线外观视觉工位需测量电芯外形 21 mm × 70 mm，尺寸公差 ±0.35 mm，单件检测节拍要求 ≤ 1.5 s。要求：成像视野横向至少覆盖 40 mm，单像素当量不大于 0.05 mm/pixel 且测量精度不低于 ±0.1 mm。</div>
+    <div class="sub">（1）计算满足横向视野与像素当量要求的最少横向像素数，并选择一种常见相机分辨率；</div>
+    <div class="sub">（2）说明测量外轮廓尺寸时应选择的照明方式及理由；</div>
+    <div class="sub">（3）从定位与公差配合角度，说明如何保证成像重复精度（至少 2 点）。</div>
+  </div>
+
+  <h2 class="sec"><span>四、计算题</span><small>第 20～24 题，每题 16 分，共 80 分；须写出公式、代入过程与单位</small></h2>
+
+  <div class="q">
+    <div class="q-head"><span class="q-no">20.</span>（16 分）某电芯检测分选线 6 个串联工位的实测循环时间依次为：上料 1.2 s、OCV/IR 测试 1.5 s、外观检测 1.8 s、包膜 1.5 s、分选剔除 2.1 s、扫码入仓 1.5 s。</div>
+    <div class="sub">（1）确定瓶颈工位，求该线理论产能 UPH（颗/h）；</div>
+    <div class="sub">（2）求该线线平衡率；</div>
+    <div class="sub">（3）按“理论最少工位数 = ⌈各工位时间之和 / 瓶颈工位时间⌉”求理论最少工位数，并判断现 6 工位是否合理；</div>
+    <div class="sub">（4）若设备综合效率 OEE = 0.85，求实际小时产能；</div>
+    <div class="sub">（5）若把瓶颈工位改为 2 个完全相同工位并联（等效节拍变为 2.1/2 s），其余不变，求改造后的理论产能与线平衡率。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">21.</span>（16 分）探针压接气缸为单杆双作用缸，缸径 D = 32 mm，活塞杆直径 d = 12 mm，供气压力 p = 0.5 MPa，机械效率 η = 0.85。</div>
+    <div class="sub">（1）求活塞杆伸出推力 F<sub>推</sub> 与缩回拉力 F<sub>拉</sub>；</div>
+    <div class="sub">（2）若工艺要求压紧力不小于 400 N，通过计算判断 D = 32 mm 是否满足，并求所需最小缸径（圆整到标准缸径系列 32、40、50 mm）；</div>
+    <div class="sub">（3）按所选标准缸径，求伸出推力；若供气流量 Q = 6 L/min，求空载伸出速度；</div>
+    <div class="sub">（4）若压接行程为 15 mm，要求动作时间不超过 0.25 s，校核速度是否满足。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">22.</span>（16 分）某分选线三段串联工序的一次通过率分别为：外观检测 99.5%、OCV/IR 测试 99.2%、包膜 99.0%，各工位不良互不重叠、无直通返修。</div>
+    <div class="sub">（1）求整线一次直通率 FPY（首次通过率）；</div>
+    <div class="sub">（2）投入 10000 颗电芯，求一次通过的 OK 品数与 NG 数；</div>
+    <div class="sub">（3）若 NG 品中有 70% 经返修合格后回流、30% 报废，求最终合格率与报废数；</div>
+    <div class="sub">（4）若要求最终合格率不低于 99.5%，返修合格率仍为 70%，求 FPY 至少应达到多少；</div>
+    <div class="sub">（5）若把最差工位（包膜 99.0%）提升到 99.5%，其余不变，求新的 FPY。</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">23.</span>（16 分）探针压紧机构采用圆柱螺旋压缩弹簧：簧丝直径 d = 1.2 mm，中径 D = 10 mm，有效圈数 n = 8，切变模量 G = 80000 MPa，刚度公式 k = Gd<sup>4</sup>/(8D<sup>3</sup>n)。</div>
+    <div class="sub">（1）求弹簧刚度 k（N/mm）；</div>
+    <div class="sub">（2）若预压缩量为 1.0 mm，求预紧力 F<sub>0</sub>；压接时再压缩 2.0 mm，求总压紧力 F，并判断能否满足 ≥ 8 N 的要求；</div>
+    <div class="sub">（3）为满足工作行程 2.0 mm 时总压紧力 ≥ 8 N，预压缩量至少应调整为多少？</div>
+    <div class="sub">（4）若将有效圈数改为 10 圈，其他不变，刚度变为多少？</div>
+  </div>
+  <div class="q">
+    <div class="q-head"><span class="q-no">24.</span>（16 分）分选拨料与探针升降由对心直动滚子推杆盘形凸轮机构驱动。凸轮推程运动角 Φ = 120°，推程 h = 20 mm，凸轮转速 n = 100 r/min。</div>
+    <div class="sub">（1）求凸轮角速度 ω 与推程时间 t<sub>0</sub>；</div>
+    <div class="sub">（2）若推程采用等速运动规律，求推程速度 v；并说明该规律在推程起、终点会产生何种冲击；</div>
+    <div class="sub">（3）若改用简谐运动（余弦加速度）规律，求推程最大速度 v<sub>max</sub> 与最大加速度 a<sub>max</sub>；</div>
+    <div class="sub">（4）为保证凸轮机构运动不失真，滚子半径 r<sub>r</sub> 应如何选取？</div>
+  </div>
+
+  <div class="footer-note">《锂电电芯检测分选线》浙大考研难度模拟卷 · 试题部分结束（共 24 题，满分 150 分）</div>
+</div>
+
+<!-- ==================== 答案与解析 ==================== -->
+<div id="answerSheet" class="sheet answer-sheet">
+  <div class="paper-banner">
+    <span class="code">机械设计基础 · 浙大难度</span>
+    <span class="tag">参考答案与评分要点</span>
+  </div>
+  <h1 class="paper-title" style="font-size:23px;">参考答案与逐题解析</h1>
+  <p class="subtitle">《锂电电芯检测分选线》浙大考研难度模拟卷（满分 150 分）</p>
+
+  <h2 class="sec"><span>一、单项选择题</span><small>每题 2 分，共 20 分</small></h2>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">1. A</span>推力 F = p·A·η，A、η 不变，F 与 p 成正比，0.6/0.5 = 1.2，增大 20%。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">2. C</span>电压采样回路阻抗极大、电流近似为零，采样线上几乎无压降，故读数只对应电芯本体压降 I·R<sub>cell</sub>，接触电阻与引线电阻被排除。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">3. B</span>θ = 180°×(K−1)/(K+1) = 180°×0.4/2.4 = 30°。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">4. D</span>滚动轴承内圈随轴旋转，内圈与轴的配合按基孔制选取，通常为过渡或过盈配合（如 k6、m6），保证内圈不相对轴转动；外圈与座孔则按基轴制。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">5. B</span>受轴向变载荷紧螺栓的应力幅与螺栓刚度有关，减小螺栓刚度（如降低杆部直径、增加柔性）并增大被连接件刚度，可减小螺栓应力幅、提高疲劳强度。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">6. A</span>弹性滑动由带弹性变形与紧边、松边拉力差引起，不可避免；打滑是过载导致，属于失效，可通过控制载荷、包角等避免。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">7. D</span>排气节流（回油节流）在回油腔建立背压，运动平稳性较好，并能承受一定负值负载；进气节流易爬行且不宜承受负值负载。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">8. B</span>k = Gd<sup>4</sup>/(8D<sup>3</sup>n)，k 与有效圈数 n 成反比，n 加倍则 k 减半。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">9. C</span>0.025 mm/pixel × 3 pixel = 0.075 mm。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">10. A</span>H7 为基准孔，g6 为轴，属基孔制；g 的偏差保证间隙，故为基孔制间隙配合。</div></div>
+
+  <h2 class="sec"><span>二、判断题</span><small>每题 2 分，共 10 分</small></h2>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">11. ×</span>曲柄为主动件时，滑块/摇杆为从动件，机构不存在死点；死点出现在从动件与连杆共线且从动件为主动件的场合。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">12. ×</span>普通螺栓连接靠拧紧后接合面间的摩擦力传递横向载荷（或加防滑键/套筒），螺栓杆不直接受剪；铰制孔用螺栓才靠抗剪和承压传力。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">13. √</span>包角增大使带与带轮接触弧段上的当量摩擦增大，有效拉力提高，承载能力增强。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">14. √</span>进气节流调速在低速、负载变化时易产生爬行，且不能承受负值负载（无背压）。</div></div>
+  <div class="answer-block"><div class="ans-line"><span class="ans-key">15. ×</span>θ = 180°(K−1)/(K+1)，K 越大 θ 越大，急回特性越显著。</div></div>
+
+  <h2 class="sec"><span>三、分析简答题</span><small>每题 10 分，共 40 分</small></h2>
+  <div class="answer-block">
+    <h3>第 16 题（四线制误差与恒温）</h3>
+    <p>（1）四线制电压采样回路几乎无电流，采样线压降可忽略：</p>
+    <p class="step">V = I·R<sub>cell</sub> = 0.100 A × 20.0 mΩ = 2.00 mV，示值 R = V/I = 20.0 mΩ。　（4 分）</p>
+    <p>（2）误接两线制时，采样回路串入 2R<sub>c</sub> + 2R<sub>l</sub>：</p>
+    <p class="step">R<sub>测</sub> = R<sub>cell</sub> + 2R<sub>c</sub> + 2R<sub>l</sub> = 20.0 + 2×15.0 + 2×5.0 = 60.0 mΩ；</p>
+    <p class="step">V = 0.100 × 60.0 = 6.00 mV，示值 60.0 mΩ；相对误差 δ = (60.0 − 20.0)/20.0 × 100% = 200%。　（4 分）</p>
+    <p>（3）温度升高后四线制示值 R = 16.0 mΩ（V = 1.60 mV），相对原示值变化 −20%。内阻本身随温度显著变化，若测试区不恒温，即使四线制消除了接触电阻误差，仍会把温度漂移误判为电芯内阻差异，导致分档误判，故测试区须恒温（如 25±2 ℃）并使电芯温度均衡。　（2 分）</p>
+    <div class="rubric">评分要点：三问结果正确各得对应分；指出四线制消除的是 R<sub>c</sub>+R<sub>l</sub> 而非温度引起的 R<sub>cell</sub> 漂移，是第（3）问关键。</div>
+  </div>
+  <div class="answer-block">
+    <h3>第 17 题（机构自由度）</h3>
+    <p>（1）处理局部自由度：滚子自转不影响输出运动，将滚子与从动件视为一个构件（n 减 1、P<sub>L</sub> 减 1）；处理虚约束：两条重复导路只计 1 处（P<sub>L</sub> 再减 1）。</p>
+    <p class="step">n = 7 − 1 = 6，P<sub>L</sub> = 10 − 1 − 1 = 8，P<sub>H</sub> = 1；</p>
+    <p class="step">F = 3n − 2P<sub>L</sub> − P<sub>H</sub> = 3×6 − 2×8 − 1 = 1。　（6 分）</p>
+    <p>（2）F = 1 > 0，机构具有确定运动的条件是原动件数等于自由度，故原动件应为 1 个；若原动件数为 1，则机构具有确定运动。　（4 分）</p>
+    <div class="rubric">评分要点：能说明“局部自由度减去滚子及相应低副、虚约束去除重复低副”的处理逻辑得主要分；只写公式结果最多 4 分。</div>
+  </div>
+  <div class="answer-block">
+    <h3>第 18 题（轴系结构改错）</h3>
+    <p>错误与改正（答出 6 点即可，每点约 1.5 分，共 10 分）：</p>
+    <p>① 轴承内圈定位轴肩过高：轴肩应低于轴承内圈厚度（或其端面高度），以便用拉拔器拆卸轴承。</p>
+    <p>② 轴头与轮毂等长：轴头应比轮毂略短 1～2 mm，用轴端挡圈或圆螺母压紧，避免端盖/挡圈顶死而压不紧。</p>
+    <p>③ 两处键槽在同一母线上：应错开 90° 或 180° 布置，避免同一截面强度过度削弱。</p>
+    <p>④ 轴承端盖与轴之间无密封：应留间隙并加毡圈/唇形密封圈，防尘防漏脂。</p>
+    <p>⑤ 无调整垫片：应设置调整垫片组，用于调整轴承轴向游隙和预紧。</p>
+    <p>⑥ 轴颈处无越程槽且圆角过大：与轴承配合的轴颈应设砂轮越程槽，圆角半径应小于轴承内圈倒角，避免干涉、保证贴合。</p>
+    <p>⑦ 带轮处无轴向定位：应采用轴肩、套筒或轴端挡圈对带轮做可靠轴向定位。</p>
+    <p>⑧ （可补充）轴承座孔端面应加工凸台，保证端盖贴合与加工面平整。</p>
+    <div class="rubric">评分要点：须“指错误 + 给改正”成对出现，只指错误不改正每点减半；涉及内圈轴肩、键槽布置、密封、调整垫片、越程槽、轴向定位为核心得分点。</div>
+  </div>
+  <div class="answer-block">
+    <h3>第 19 题（视觉检测方案设计）</h3>
+    <p>（1）横向视野取 ≥ 40 mm，单像素当量 ≤ 0.05 mm/pixel：</p>
+    <p class="step">N<sub>min</sub> = 40 / 0.05 = 800 pixel。可选 1200×1024（约 130 万像素）或 2448×2048（约 500 万像素）；若选 2448 像素，单像素当量 = 40/2448 ≈ 0.0163 mm/pixel，可满足 ±0.1 mm 测量精度（一般要求像素当量 ≤ 公差/10 ≈ 0.035 mm/pixel，±0.1 mm 对应 ≤ 0.02 mm/pixel 更稳妥；0.0163 满足）。　（4 分）</p>
+    <p>（2）照明方式：采用背光源（透射光），相机拍摄电芯剪影轮廓，边缘对比度最高、不受表面颜色与反光影响，便于亚像素边缘提取和尺寸测量。　（3 分）</p>
+    <p>（3）定位与配合：① 采用机械二次定位（挡停 + 夹紧对中或定位销），定位销与孔采用 H7/g6 等间隙/过渡配合，保证重复定位精度；② 相机与光源刚性固定在独立支架上，减少振动；③ 工件定位基准与尺寸测量基准统一，减少基准不重合误差；④ 传送带分度/伺服定位保证电芯每次停在视场同一位置。　（3 分）</p>
+    <div class="rubric">评分要点：像素数计算与相机选型匹配得 4 分；背光及理由得 3 分；定位/配合至少 2 点得 3 分。</div>
+  </div>
+
+  <h2 class="sec"><span>四、计算题</span><small>每题 16 分，共 80 分</small></h2>
+
+  <div class="answer-block">
+    <h3>第 20 题（产线节拍、平衡率与产能）</h3>
+    <p>（1）瓶颈工位为 CT<sub>max</sub> = 2.1 s 的分选剔除工位。</p>
+    <p class="step">UPH<sub>理论</sub> = 3600 / CT<sub>max</sub> = 3600 / 2.1 ≈ 1714.3 颗/h ≈ 1714 颗/h。　（3 分）</p>
+    <p>（2）ΣCT = 1.2 + 1.5 + 1.8 + 1.5 + 2.1 + 1.5 = 9.6 s；</p>
+    <p class="step">线平衡率 = ΣCT / (n × CT<sub>max</sub>) = 9.6 / (6 × 2.1) = 9.6 / 12.6 ≈ 76.19%。　（3 分）</p>
+    <p>（3）理论最少工位数 = ⌈ΣCT / CT<sub>max</sub>⌉ = ⌈9.6 / 2.1⌉ = ⌈4.571⌉ = 5 个。现用 6 个工位，多于理论最少工位数，存在进一步合并/优化空间（当前平衡率 76.19%，偏低）。　（3 分）</p>
+    <p>（4）实际 UPH = 1714.3 × 0.85 ≈ 1457.1 颗/h ≈ 1457 颗/h。　（2 分）</p>
+    <p>（5）瓶颈工位并联 2 个后，该处等效节拍 = 2.1/2 = 1.05 s，此时最大节拍变为外观检测 1.8 s：</p>
+    <p class="step">UPH<sub>理论</sub>′ = 3600 / 1.8 = 2000 颗/h；</p>
+    <p class="step">等效 ΣCT′ = 1.2 + 1.5 + 1.8 + 1.5 + 1.05 + 1.5 = 8.55 s，工位数仍按 6 个计：</p>
+    <p class="step">线平衡率′ = 8.55 / (6 × 1.8) = 8.55 / 10.8 ≈ 79.17%。　（5 分）</p>
+    <div class="rubric">评分要点：公式正确、代入与单位完整；第（3）问需写出向上取整思想；第（5）问须重新识别瓶颈为 1.8 s，仍按 2.1 s 计算扣 2 分。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 21 题（气缸推力与速度校核）</h3>
+    <p>（1）无杆腔面积 A<sub>1</sub> = πD²/4 = π×32²/4 ≈ 804.25 mm²；</p>
+    <p class="step">F<sub>推</sub> = p·A<sub>1</sub>·η = 0.5 N/mm² × 804.25 mm² × 0.85 ≈ 341.8 N；</p>
+    <p class="step">有杆腔有效面积 A<sub>2</sub> = π(D² − d²)/4 = π×(1024 − 144)/4 ≈ 691.15 mm²；</p>
+    <p class="step">F<sub>拉</sub> = p·A<sub>2</sub>·η = 0.5 × 691.15 × 0.85 ≈ 293.7 N。　（5 分）</p>
+    <p>（2）所需有效推力面积 A<sub>需</sub> = F/(pη) = 400 / (0.5 × 0.85) ≈ 941.18 mm²；</p>
+    <p class="step">D<sub>min</sub> = √(4A<sub>需</sub>/π) = √(4×941.18/π) ≈ 34.62 mm；</p>
+    <p class="step">圆整到标准缸径取 D = 40 mm。此时 A<sub>1</sub>′ = π×40²/4 ≈ 1256.64 mm²，F<sub>推</sub>′ = 0.5×1256.64×0.85 ≈ 534.1 N ≥ 400 N，满足要求；原 D = 32 mm 时 341.8 N < 400 N，不满足。　（5 分）</p>
+    <p>（3）按 D = 40 mm：F<sub>推</sub>′ ≈ 534.1 N；Q = 6 L/min = 6000 cm³/min = 100 cm³/s = 100000 mm³/s；</p>
+    <p class="step">v = Q/A<sub>1</sub>′ = 100000 / 1256.64 ≈ 79.6 mm/s。　（3 分）</p>
+    <p>（4）行程 s = 15 mm，t = s/v = 15 / 79.6 ≈ 0.188 s < 0.25 s，满足节拍要求。　（3 分）</p>
+    <div class="rubric">评分要点：推力与拉力须区分有效面积；第（2）问必须校核并圆整到标准缸径；速度计算注意 L/min 与 mm³/s 换算（1 L = 10⁶ mm³，1 min = 60 s）。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 22 题（直通率、返修与最终良率）</h3>
+    <p>（1）FPY = 0.995 × 0.992 × 0.990 = 0.977172 ≈ 97.72%。　（4 分）</p>
+    <p>（2）投入 10000 颗：一次通过 OK = 10000 × 0.977172 ≈ 9771.7 ≈ 9772 颗；NG ≈ 228 颗（精确 228.3 颗）。　（3 分）</p>
+    <p>（3）返修合格 = 228.3 × 0.70 ≈ 159.8 颗；最终合格数 = 9771.7 + 159.8 = 9931.5 颗；</p>
+    <p class="step">最终合格率 = 9931.5 / 10000 ≈ 99.32%（精确 99.315%）；报废数 = 228.3 × 0.30 ≈ 68.5 颗。　（4 分）</p>
+    <p>（4）设 FPY 为 F，返修合格率 r = 0.70，则最终合格率 Y = F + (1 − F)·r = 0.70 + 0.30F；</p>
+    <p class="step">令 Y ≥ 0.995：0.70 + 0.30F ≥ 0.995 → F ≥ 0.98333，即 FPY 至少约 98.33%。　（3 分）</p>
+    <p>（5）包膜提升至 0.995 后：FPY′ = 0.995 × 0.992 × 0.995 ≈ 0.98203 ≈ 98.20%。　（2 分）</p>
+    <div class="rubric">评分要点：不能用算术平均代替连乘；返修回流模型 Y = F + (1−F)r 须写清；第（4）问不等式求解与格式正确。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 23 题（弹簧刚度与压紧力）</h3>
+    <p>（1）d<sup>4</sup> = 1.2<sup>4</sup> = 2.0736 mm<sup>4</sup>，D<sup>3</sup> = 10<sup>3</sup> = 1000 mm<sup>3</sup>；</p>
+    <p class="step">k = Gd<sup>4</sup>/(8D<sup>3</sup>n) = 80000 × 2.0736 / (8 × 1000 × 8) = 165888 / 64000 = 2.592 N/mm。　（5 分）</p>
+    <p>（2）F<sub>0</sub> = k·x<sub>0</sub> = 2.592 × 1.0 ≈ 2.59 N；</p>
+    <p class="step">再压缩 2.0 mm 后总压缩量 x = 3.0 mm，F = k·x = 2.592 × 3.0 ≈ 7.78 N < 8 N，不满足要求。　（5 分）</p>
+    <p>（3）工作行程 2.0 mm 时需 F ≥ 8 N，即总压缩量 x<sub>总</sub> ≥ 8 / 2.592 ≈ 3.086 mm；</p>
+    <p class="step">预压缩量 x<sub>0</sub> ≥ 3.086 − 2.0 = 1.086 mm ≈ 1.09 mm。　（3 分）</p>
+    <p>（4）n = 10 时：k′ = 80000 × 2.0736 / (8 × 1000 × 10) = 165888 / 80000 ≈ 2.074 N/mm。　（3 分）</p>
+    <div class="rubric">评分要点：刚度公式量纲与代入正确；注意“再压缩 2.0 mm”是叠加在预压缩量上的总变形量；预压缩量求解需减去工作行程。</div>
+  </div>
+
+  <div class="answer-block">
+    <h3>第 24 题（凸轮机构运动规律）</h3>
+    <p>（1）ω = 2πn/60 = 2π×100/60 ≈ 10.472 rad/s；</p>
+    <p class="step">Φ = 120° = 2π/3 ≈ 2.0944 rad；t<sub>0</sub> = Φ/ω = 2.0944 / 10.472 ≈ 0.200 s（或由 n：凸轮转 1/3 圈，周期 0.6 s，t<sub>0</sub> = 0.2 s）。　（4 分）</p>
+    <p>（2）等速运动规律：v = h/t<sub>0</sub> = 20 / 0.200 = 100 mm/s（或 hω/Φ = 20×10.472/2.0944 = 100 mm/s）；</p>
+    <p class="step">等速运动在推程起点和终点速度突变，加速度理论上无穷大，产生刚性冲击，只适用于低速轻载场合。　（4 分）</p>
+    <p>（3）简谐运动：v<sub>max</sub> = πh/(2t<sub>0</sub>) = π×20/(2×0.200) ≈ 157.1 mm/s；</p>
+    <p class="step">a<sub>max</sub> = π²h/(2t<sub>0</sub>²) = π²×20/(2×0.200²) ≈ 2467.4 mm/s² ≈ 2.47 m/s²。　（5 分）</p>
+    <p>（4）滚子半径应小于凸轮理论轮廓最小曲率半径 ρ<sub>min</sub>：通常取 r<sub>r</sub> ≤ 0.8ρ<sub>min</sub>（且应留有余量），否则实际轮廓会出现尖点或交叉，导致运动失真。　（3 分）</p>
+    <div class="rubric">评分要点：角度必须化为弧度；简谐运动公式若记错但方法正确可给步骤分；第（4）问须写明“理论轮廓最小曲率半径”与“运动失真”两个关键词。</div>
+  </div>
+
+  <h2 class="sec"><span>附：核心公式与易错点速查</span><small>复盘用</small></h2>
+  <table class="ref">
+    <tr><th style="width:24%;">类别</th><th>公式 / 结论</th></tr>
+    <tr><td>气缸推力/速度</td><td>F<sub>推</sub> = pπD²η/4；F<sub>拉</sub> = pπ(D²−d²)η/4；v = Q/A；注意 L/min → mm³/s（×10⁶/60）</td></tr>
+    <tr><td>极位夹角与急回</td><td>θ = 180°(K−1)/(K+1)；K = (180°+θ)/(180°−θ)；K 越大 θ 越大，急回越显著</td></tr>
+    <tr><td>机构自由度</td><td>F = 3n − 2P<sub>L</sub> − P<sub>H</sub>；局部自由度（滚子）n 与 P<sub>L</sub> 各减 1；虚约束去除重复约束；原动件数 = F 才确定运动</td></tr>
+    <tr><td>弹簧刚度</td><td>k = Gd<sup>4</sup>/(8D<sup>3</sup>n)，k ∝ 1/n；F = kx（x 为总压缩量，含预压量）</td></tr>
+    <tr><td>凸轮运动规律</td><td>等速→刚性冲击；简谐（余弦加速度）v<sub>max</sub> = πh/(2t<sub>0</sub>)，a<sub>max</sub> = π²h/(2t<sub>0</sub>²)；滚子半径 ≤ 0.8ρ<sub>min</sub></td></tr>
+    <tr><td>产线计算</td><td>UPH = 3600/CT<sub>max</sub>；实际 UPH = 理论 UPH×OEE；平衡率 = ΣCT/(n·CT<sub>max</sub>)；最少工位 = ⌈ΣCT/CT<sub>max</sub>⌉</td></tr>
+    <tr><td>良率与返修</td><td>FPY = Πη<sub>i</sub>；最终良率 Y = FPY + (1−FPY)·r；报废率 = (1−FPY)(1−r)</td></tr>
+    <tr><td>带与连接</td><td>弹性滑动不可避免、打滑可避免；普通螺栓靠摩擦力传横向载荷；变载紧螺栓：减螺栓刚度、增被连接件刚度可提高疲劳强度</td></tr>
+    <tr><td>轴承与配合</td><td>旋转内圈与轴：基孔制过渡/过盈；外圈与座孔：基轴制；轴肩低于内圈厚度便于拆卸；轴颈设越程槽</td></tr>
+    <tr><td>视觉测量</td><td>像素当量 = 视野宽/横向像素数；可靠检出缺陷约需 ≥3 像素；尺寸测量用背光；公差 ±0.35 mm 时像素当量建议 ≤ 公差/10</td></tr>
+    <tr><td>四线制与误差</td><td>四线制仅消除 R<sub>c</sub> 与 R<sub>l</sub>，不消除温度引起的 R<sub>cell</sub> 漂移；两线制误差可达 100% 以上</td></tr>
+  </table>
+  <div class="notice">
+    <strong>易错点提醒：</strong>① 气缸拉力必须用环形面积 π(D²−d²)/4；② 线平衡率分母是“工位数×瓶颈时间”，并列工位要重新识别瓶颈；③ FPY 是连乘，不能用平均；返修回流后是 Y = F + (1−F)r；④ 弹簧总压缩量 = 预压量 + 工作行程；⑤ 凸轮角度必须换成弧度；⑥ 轴系改错要“错因+改正”成对作答；⑦ 局部自由度处理是 n 与 P<sub>L</sub> 各减 1，虚约束是去除重复低副。
+  </div>
+  <div class="footer-note">《锂电电芯检测分选线》浙大考研难度模拟卷 · 参考答案与解析</div>
+</div>
+
+<script>
+function setMode(m){
+  document.body.className = 'mode-' + m;
+  document.getElementById('btnPaper').classList.toggle('active', m === 'paper');
+  document.getElementById('btnAnswer').classList.toggle('active', m === 'answer');
+}
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  setMode(p.get('view') === 'answer' ? 'answer' : 'paper');
+})();
+</script>
+
+<!-- ==================== 考试计时器 ==================== -->
+<style>
+.exam-timer{position:fixed;right:18px;bottom:18px;z-index:99;background:#0f2547;color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(15,37,71,.35);font-family:"Microsoft YaHei",sans-serif;display:flex;flex-direction:column;gap:5px;min-width:170px;user-select:none;line-height:1.4;}
+.exam-timer .et-time{font-size:26px;font-weight:700;letter-spacing:1px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2;}
+.exam-timer .et-label{font-size:11.5px;color:#a9c1e8;text-align:center;}
+.exam-timer .et-btns{display:flex;gap:6px;justify-content:center;}
+.exam-timer .et-btns button{background:#2f6de0;border:none;color:#fff;border-radius:6px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+.exam-timer .et-btns button:hover{background:#4a82ee;}
+.exam-timer .et-btns button.et-ghost{background:transparent;border:1px solid rgba(255,255,255,.4);}
+.exam-timer .et-btns button.et-ghost:hover{background:rgba(255,255,255,.12);}
+.exam-timer.warn .et-time{color:#fbbf24;}
+.exam-timer.over .et-time{color:#f87171;}
+.exam-timer .et-label.over{color:#fca5a5;}
+@media (max-width:640px){.exam-timer{right:10px;bottom:10px;padding:8px 10px;min-width:146px;}.exam-timer .et-time{font-size:21px;}}
+@media print{.exam-timer{display:none !important;}}
+</style>
+<div class="exam-timer" id="examTimer" role="timer" aria-label="考试倒计时">
+  <div class="et-time" id="etTime">03:00:00</div>
+  <div class="et-label" id="etLabel">考试倒计时（180 分钟）</div>
+  <div class="et-btns">
+    <button type="button" id="etStart">开始计时</button>
+    <button type="button" id="etReset" class="et-ghost">重置</button>
+  </div>
+</div>
+<script>
+(function(){
+  var TOTAL = 180 * 60;
+  var remain = TOTAL;
+  var running = false;
+  var timerId = null;
+  var timeEl = document.getElementById('etTime');
+  var labelEl = document.getElementById('etLabel');
+  var boxEl = document.getElementById('examTimer');
+  var startBtn = document.getElementById('etStart');
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function fmt(s){
+    s = Math.max(0, Math.floor(s));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(sec);
+  }
+  function paint(){
+    timeEl.textContent = fmt(remain);
+    boxEl.classList.toggle('warn', remain > 0 && remain <= 600);
+    boxEl.classList.toggle('over', remain <= 0);
+    labelEl.textContent = remain <= 0 ? '考试时间到' : '考试倒计时（180 分钟）';
+    labelEl.classList.toggle('over', remain <= 0);
+    startBtn.textContent = running ? '暂停' : (remain <= 0 ? '已结束' : (remain < TOTAL ? '继续计时' : '开始计时'));
+    startBtn.disabled = remain <= 0;
+  }
+  function tick(){
+    if (!running) return;
+    remain--;
+    if (remain <= 0) { remain = 0; running = false; clearInterval(timerId); timerId = null; }
+    paint();
+  }
+  startBtn.addEventListener('click', function(){
+    if (remain <= 0) return;
+    running = !running;
+    if (running) {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(tick, 1000);
+    } else if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    paint();
+  });
+  document.getElementById('etReset').addEventListener('click', function(){
+    running = false;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    remain = TOTAL;
+    paint();
+  });
+  paint();
+})();
+</script>
+
+</body>
+</html>
