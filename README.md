@@ -4,6 +4,7 @@
 
 - 已发布仓库：<https://github.com/ikun123-M/iku>
 - GitHub Pages 地址：<https://ikun123-m.github.io/iku/>
+- 备用访问（jsDelivr CDN，实时读取仓库 `gh-pages` 分支，GitHub Pages 未就绪时也可用）：<https://cdn.jsdelivr.net/gh/ikun123-M/iku@gh-pages/index.html>
 
 > 说明：GitHub 仓库名只支持 ASCII 字符，所以中文名 `iku我的题库` 统一记为 `iku`；仓库内标题与说明仍为“iku 我的题库”。
 
