@@ -2,6 +2,11 @@
 
 一个**纯静态**学习网站（HTML + CSS + JavaScript + 图片），无需服务器、数据库或 Node.js。下载/克隆后双击即可离线使用，也可以直接发布到 GitHub Pages。
 
+- 已发布仓库：<https://github.com/ikun123-M/iku>
+- GitHub Pages 地址：<https://ikun123-m.github.io/iku/>
+
+> 说明：GitHub 仓库名只支持 ASCII 字符，所以中文名 `iku我的题库` 统一记为 `iku`；仓库内标题与说明仍为“iku 我的题库”。
+
 ## 网站内容
 
 - **首页** `index.html`：卡片式入口
@@ -30,6 +35,7 @@ iku我的题库/
 ├── pdf.worker.min.js       # PDF 解析 Worker（本地）
 ├── mammoth.browser.min.js  # Word(.docx) 导入解析库（本地）
 ├── .nojekyll               # 告诉 GitHub Pages 不要用 Jekyll 处理
+├── .github/workflows/pages.yml  # GitHub Actions 自动部署到 Pages
 └── README.md               # 本说明
 ```
 
@@ -63,8 +69,19 @@ git push -u origin main
 
 ## 后续更新
 
+本仓库已配置 `.github/workflows/pages.yml`：**每次向 `main` 分支推送（或网页上传修改）后，GitHub Actions 会自动重新发布到 Pages**，无需手动操作。
+
 - 改题库：编辑 `questions.js`（每道题一个对象，注意英文引号与逗号），保存后刷新即可。
-- 更新 GitHub Pages：把改动文件重新上传覆盖，或 `git add . && git commit -m "update" && git push`；Pages 会自动重新发布。
+- 网页更新：在 GitHub 仓库页面进入对应文件 → 右上角铅笔图标编辑 → 提交即可自动部署。
+- 命令行更新：先克隆仓库再修改提交（若本文件夹没有 `.git`）：
+  ```bash
+  git clone https://github.com/ikun123-M/iku.git
+  cd iku
+  # 修改文件后
+  git add .
+  git commit -m "update"
+  git push
+  ```
 - 新增图片：放到 `img/mech/`，题目里用相对路径 `img/mech/xxx.png` 引用。
 
 ## 数据存储说明
